@@ -1,0 +1,55 @@
+{
+  "students": [
+    { "firstName": "Nino", "lastName": "Beridze", "email": "nino.beridze@studenthub.ge", "faculty": "Computer Science", "year": 3 },
+    { "firstName": "Luka", "lastName": "Gogoladze", "email": "luka.gogoladze@studenthub.ge", "faculty": "Business Administration", "year": 2 },
+    { "firstName": "Mariam", "lastName": "Khutsishvili", "email": "mariam.khutsishvili@studenthub.ge", "faculty": "Computer Science", "year": 4 },
+    { "firstName": "Giorgi", "lastName": "Tsereteli", "email": "giorgi.tsereteli@studenthub.ge", "faculty": "International Relations", "year": 1 },
+    { "firstName": "Ana", "lastName": "Japaridze", "email": "ana.japaridze@studenthub.ge", "faculty": "Architecture", "year": 2 }
+  ],
+  "courses": [
+    { "code": "CS301", "name": "Advanced Java Programming", "lecturer": "Dr. Tamar Lomidze", "credits": 5 },
+    { "code": "CS315", "name": "Database Systems", "lecturer": "Prof. Irakli Mchedlishvili", "credits": 5 },
+    { "code": "CS340", "name": "Web Application Development", "lecturer": "Dr. Elene Kapanadze", "credits": 5 },
+    { "code": "BUS210", "name": "Principles of Marketing", "lecturer": "Prof. David Shengelia", "credits": 4 },
+    { "code": "BUS225", "name": "Financial Accounting", "lecturer": "Dr. Salome Jibladze", "credits": 4 },
+    { "code": "IR110", "name": "Introduction to Global Politics", "lecturer": "Prof. Nika Kharadze", "credits": 5 },
+    { "code": "ARC205", "name": "Architectural Design Studio", "lecturer": "Dr. Nana Chikovani", "credits": 6 },
+    { "code": "CS410", "name": "Software Engineering Project", "lecturer": "Prof. Maia Tsiklauri", "credits": 6 }
+  ],
+  "enrollments": [
+    { "studentEmail": "nino.beridze@studenthub.ge", "courseCode": "CS301", "finalGrade": 93.0 },
+    { "studentEmail": "nino.beridze@studenthub.ge", "courseCode": "CS315", "finalGrade": 89.0 },
+    { "studentEmail": "nino.beridze@studenthub.ge", "courseCode": "CS340", "finalGrade": 95.0 },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "courseCode": "CS315", "finalGrade": 91.0 },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "courseCode": "CS410", "finalGrade": 96.0 },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "courseCode": "CS340", "finalGrade": 90.0 },
+    { "studentEmail": "luka.gogoladze@studenthub.ge", "courseCode": "BUS210", "finalGrade": 84.0 },
+    { "studentEmail": "luka.gogoladze@studenthub.ge", "courseCode": "BUS225", "finalGrade": 88.0 },
+    { "studentEmail": "giorgi.tsereteli@studenthub.ge", "courseCode": "IR110", "finalGrade": 86.0 },
+    { "studentEmail": "ana.japaridze@studenthub.ge", "courseCode": "ARC205", "finalGrade": 92.0 }
+  ],
+  "assignments": [
+    { "courseCode": "CS301", "title": "Spring Boot REST API", "description": "Build a layered REST API with validation and exception handling.", "dueDate": "2026-05-05", "maxScore": 100.0 },
+    { "courseCode": "CS301", "title": "Collections and Streams Lab", "description": "Solve data processing problems using streams and optionals.", "dueDate": "2026-04-24", "maxScore": 100.0 },
+    { "courseCode": "CS315", "title": "Database Schema Design", "description": "Design an ER model and normalize it to third normal form.", "dueDate": "2026-04-28", "maxScore": 100.0 },
+    { "courseCode": "CS340", "title": "Campus Portal UI", "description": "Create a responsive student dashboard using Thymeleaf and CSS.", "dueDate": "2026-05-08", "maxScore": 100.0 },
+    { "courseCode": "BUS210", "title": "Brand Strategy Presentation", "description": "Present a marketing strategy for a fictional startup.", "dueDate": "2026-04-26", "maxScore": 100.0 },
+    { "courseCode": "BUS225", "title": "Quarterly Accounting Report", "description": "Prepare a balance sheet and income statement for the case study.", "dueDate": "2026-05-02", "maxScore": 100.0 },
+    { "courseCode": "IR110", "title": "Regional Security Brief", "description": "Write a short brief on current security dynamics in the region.", "dueDate": "2026-05-06", "maxScore": 100.0 },
+    { "courseCode": "ARC205", "title": "Studio Concept Board", "description": "Develop a concept board and massing sketches for an urban site.", "dueDate": "2026-04-30", "maxScore": 100.0 },
+    { "courseCode": "CS410", "title": "Capstone Sprint Demo", "description": "Ship a sprint increment and present the team demo.", "dueDate": "2026-05-12", "maxScore": 100.0 }
+  ],
+  "grades": [
+    { "studentEmail": "nino.beridze@studenthub.ge", "assignmentTitle": "Spring Boot REST API", "score": 96.0, "feedback": "Excellent architecture and clean controller structure." },
+    { "studentEmail": "nino.beridze@studenthub.ge", "assignmentTitle": "Collections and Streams Lab", "score": 91.0, "feedback": "Good use of streams, with only minor readability issues." },
+    { "studentEmail": "nino.beridze@studenthub.ge", "assignmentTitle": "Database Schema Design", "score": 88.0, "feedback": "Normalization is strong and the diagram is well organized." },
+    { "studentEmail": "nino.beridze@studenthub.ge", "assignmentTitle": "Campus Portal UI", "score": 94.0, "feedback": "Thoughtful layout and strong visual hierarchy." },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "assignmentTitle": "Database Schema Design", "score": 93.0, "feedback": "Very strong relational modeling decisions." },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "assignmentTitle": "Campus Portal UI", "score": 89.0, "feedback": "Nice frontend work; consider tighter spacing on mobile." },
+    { "studentEmail": "mariam.khutsishvili@studenthub.ge", "assignmentTitle": "Capstone Sprint Demo", "score": 98.0, "feedback": "Polished demo with excellent teamwork and delivery." },
+    { "studentEmail": "luka.gogoladze@studenthub.ge", "assignmentTitle": "Brand Strategy Presentation", "score": 86.0, "feedback": "Clear strategy with a solid competitive angle." },
+    { "studentEmail": "luka.gogoladze@studenthub.ge", "assignmentTitle": "Quarterly Accounting Report", "score": 90.0, "feedback": "Accurate reporting and clean financial breakdown." },
+    { "studentEmail": "giorgi.tsereteli@studenthub.ge", "assignmentTitle": "Regional Security Brief", "score": 84.0, "feedback": "Good analysis; add more source comparison next time." },
+    { "studentEmail": "ana.japaridze@studenthub.ge", "assignmentTitle": "Studio Concept Board", "score": 95.0, "feedback": "Strong visual concept and coherent spatial thinking." }
+  ]
+}

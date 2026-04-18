@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Student</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="main.css">
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <a class="topbar-brand" th:href="@{/}">
+            <span class="topbar-brand-dot"></span>
+            <span th:text="${universityName}">StudentHub University</span>
+        </a>
+        <div class="topbar-actions">
+            <a class="topbar-back" th:href="@{/}">Back Home</a>
+        </div>
+    </header>
+
+    <main class="shell">
+        <section class="panel form-panel">
+            <div class="panel-header">
+                <div>
+                    <span class="panel-eyebrow">Interactive Webapp</span>
+                    <div class="panel-title">Create New Student</div>
+                </div>
+            </div>
+
+            <form th:action="@{/students}" th:object="${studentForm}" method="post" enctype="multipart/form-data" class="student-form">
+                <div class="form-grid">
+                    <label class="form-field">
+                        <span>First Name</span>
+                        <input type="text" th:field="*{firstName}" placeholder="Enter first name">
+                        <small class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">Error</small>
+                    </label>
+
+                    <label class="form-field">
+                        <span>Last Name</span>
+                        <input type="text" th:field="*{lastName}" placeholder="Enter last name">
+                        <small class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">Error</small>
+                    </label>
+
+                    <label class="form-field">
+                        <span>Email</span>
+                        <input type="email" th:field="*{email}" placeholder="student@university.edu">
+                        <small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error</small>
+                    </label>
+
+                    <label class="form-field">
+                        <span>Faculty</span>
+                        <input type="text" th:field="*{faculty}" placeholder="Computer Science">
+                        <small class="field-error" th:if="${#fields.hasErrors('faculty')}" th:errors="*{faculty}">Error</small>
+                    </label>
+
+                    <label class="form-field">
+                        <span>Year</span>
+                        <input type="number" th:field="*{year}" min="1" max="6" placeholder="1">
+                        <small class="field-error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}">Error</small>
+                    </label>
+
+                    <label class="form-field">
+                        <span>Student Photo</span>
+                        <input type="file" th:field="*{photo}" accept="image/*">
+                        <small class="field-error" th:if="${#fields.hasErrors('photo')}" th:errors="*{photo}">Error</small>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Student</button>
+                    <a th:href="@{/}" class="btn btn-ghost">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Courses</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="page-head">
+        <div>
+            <span class="hero-badge">Courses</span>
+            <h1 class="section-title">Course List</h1>
+            <p class="section-subtitle">All enrolled courses for the selected student.</p>
+        </div>
+        <a class="ghost-link" th:href="@{/}">Home</a>
+    </section>
+
+    <section class="table-wrap" th:if="${not #lists.isEmpty(courses)}">
+        <table>
+            <thead>
+            <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Lecturer</th>
+                <th>Credits</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="course : ${courses}">
+                <td th:text="${course.code}">CS101</td>
+                <td th:text="${course.name}">Course Name</td>
+                <td th:text="${course.lecturer}">Lecturer</td>
+                <td><span class="pill" th:text="${course.credits}">5</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(courses)}">
+        <h2 class="section-title">No courses found</h2>
+        <p>This student is not enrolled in any courses yet.</p>
+    </section>
+
+    <div class="toolbar">
+        <a class="primary-link" th:href="@{/students/{id}(id=${studentId})}">Back to Dashboard</a>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentHub - Home</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="main.css">
+</head>
+<body>
+<div class="page">
+    <header class="topbar">
+        <a class="topbar-brand" th:href="@{/}">
+            <span class="topbar-brand-dot"></span>
+            <span th:text="${universityName}">StudentHub University</span>
+        </a>
+        <nav class="topbar-nav">
+            <a href="#" class="active">Home</a>
+            <a href="#students">Students</a>
+            <a th:href="@{/students/new}">Add Student</a>
+        </nav>
+    </header>
+
+    <main class="shell">
+        <section class="home-hero">
+            <div class="home-hero-main">
+                <div class="home-hero-eyebrow">Student Management System</div>
+                <h1>One hub for every <em>student view</em></h1>
+                <p>
+                    Dashboards, course lists, assignment trackers, and grade summaries -
+                    all linked from a single control page. Select a student below to begin.
+                </p>
+
+                <div class="home-hero-stats">
+                    <div class="home-hero-stat">
+                        <div class="home-hero-stat-val" th:text="${#lists.size(students)}">0</div>
+                        <div class="home-hero-stat-label">Registered Students</div>
+                    </div>
+                    <div class="home-hero-stat">
+                        <div class="home-hero-stat-val">/students</div>
+                        <div class="home-hero-stat-label">Primary Route</div>
+                    </div>
+                    <div class="home-hero-stat">
+                        <div class="home-hero-stat-val">/api/students</div>
+                        <div class="home-hero-stat-label">REST Route</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="home-side-panel">
+                <img src="/images/campus-badge.svg" alt="Campus badge" class="home-badge">
+                <h2>Available Routes</h2>
+                <p>Jump directly to any controller page or create a new student.</p>
+                <div class="route-list">
+                    <div class="route-item"><span class="route-dot"></span>Dashboard <span class="route-code">/students/{id}</span></div>
+                    <div class="route-item"><span class="route-dot"></span>Courses <span class="route-code">/students/{id}/courses</span></div>
+                    <div class="route-item"><span class="route-dot"></span>Assignments <span class="route-code">/students/{id}/assignments</span></div>
+                    <div class="route-item"><span class="route-dot"></span>Grades <span class="route-code">/students/{id}/grades</span></div>
+                </div>
+                <a class="btn btn-primary" th:href="@{/students/new}">Open Student Form</a>
+            </div>
+        </section>
+
+        <div class="page-hero" id="students">
+            <div class="page-hero-text">
+                <span class="hero-eyebrow">Student Directory</span>
+                <h1>All Students</h1>
+                <p>Each card links to the main pages for that student.</p>
+            </div>
+        </div>
+
+        <section class="students-grid" th:if="${not #lists.isEmpty(students)}">
+            <article class="student-card" th:each="student : ${students}">
+                <div class="student-avatar"
+                     th:text="${#strings.substring(student.firstName,0,1) + #strings.substring(student.lastName,0,1)}">SN</div>
+
+                <div class="student-name" th:text="${student.firstName + ' ' + student.lastName}">Student Name</div>
+                <div class="student-meta">
+                    <span th:text="${student.email}">student@example.com</span><br>
+                    <span th:if="${student.faculty != null}" th:text="${student.faculty}">Faculty</span>
+                    <span th:if="${student.year != null}" th:text="${' | Year ' + student.year}"> | Year 3</span>
+                </div>
+
+                <div class="student-links">
+                    <a class="student-link" th:href="@{/students/{id}(id=${student.id})}">Dashboard</a>
+                    <a class="student-link" th:href="@{/students/{id}/courses(id=${student.id})}">Courses</a>
+                    <a class="student-link" th:href="@{/students/{id}/assignments(id=${student.id})}">Assignments</a>
+                    <a class="student-link" th:href="@{/students/{id}/grades(id=${student.id})}">Grades</a>
+                </div>
+            </article>
+        </section>
+
+        <div class="panel" th:if="${#lists.isEmpty(students)}">
+            <div class="empty-state">
+                <h3>No students found</h3>
+                <p>Add student records from the form page and they will appear here automatically.</p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

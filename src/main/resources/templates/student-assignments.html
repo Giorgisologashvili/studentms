@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments — StudentHub</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="main.css">
+    <style>
+        .due-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--cream-200);
+            color: var(--ink-500);
+            font-size: .8rem;
+            font-weight: 500;
+        }
+        .max-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--amber-100);
+            color: var(--amber-500);
+            font-size: .8rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- ── Topbar ── -->
+    <header class="topbar">
+        <a class="topbar-brand" th:href="@{/}" href="#">
+            <span class="topbar-brand-dot"></span>
+            StudentHub
+        </a>
+        <nav class="topbar-nav">
+            <a th:href="@{/students/{id}(id=${studentId})}">Overview</a>
+            <a th:href="@{/students/{id}/courses(id=${studentId})}">Courses</a>
+            <a class="active">Assignments</a>
+            <a th:href="@{/students/{id}/grades(id=${studentId})}">Grades</a>
+        </nav>
+        <div class="topbar-actions">
+            <a class="topbar-back" th:href="@{/students/{id}(id=${studentId})}">← Dashboard</a>
+        </div>
+    </header>
+
+    <main class="shell">
+
+        <!-- Page hero -->
+        <div class="page-hero">
+            <div class="page-hero-text">
+        <span class="hero-eyebrow">
+          <span class="hero-eyebrow-dot">
+            <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>
+          </span>
+          Deadlines
+        </span>
+                <h1>Assignment Tracker</h1>
+                <p>Upcoming and current work grouped from all enrolled courses.</p>
+            </div>
+            <a class="btn btn-primary" th:href="@{/students/{id}(id=${studentId})}">← Back to Dashboard</a>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Assignments</span>
+                <div class="stat-value" th:text="${#lists.size(assignments)}">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">From Courses</span>
+                <div class="stat-value">All</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Status</span>
+                <div class="stat-value" style="font-size:1.2rem;color:var(--amber-500)">Active</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Semester</span>
+                <div class="stat-value" style="font-size:1.3rem">Spring</div>
+            </div>
+        </div>
+
+        <!-- Assignments table -->
+        <div class="panel" th:if="${not #lists.isEmpty(assignments)}">
+            <div class="panel-header">
+                <div>
+                    <span class="panel-eyebrow">All Work</span>
+                    <div class="panel-title">Assignment List</div>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Max Score</th>
+                        <th>Description</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="assignment, stat : ${assignments}">
+                        <td class="td-num" th:text="${stat.count}">1</td>
+                        <td>
+                            <div class="td-main" th:text="${assignment.title}">Assignment Title</div>
+                        </td>
+                        <td class="td-muted" th:text="${assignment.course.name}">Course</td>
+                        <td>
+                            <span class="due-badge" th:text="${assignment.dueDate}">2026-04-11</span>
+                        </td>
+                        <td>
+                <span class="max-badge"
+                      th:text="${assignment.maxScore != null ? assignment.maxScore : '—'}">100</span>
+                        </td>
+                        <td class="td-muted" style="max-width:220px;font-size:.85rem"
+                            th:text="${assignment.description}">Description text</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="panel-footer">
+                <a class="btn btn-primary" th:href="@{/students/{id}(id=${studentId})}">← Back to Dashboard</a>
+                <a class="btn btn-ghost" th:href="@{/students/{id}/courses(id=${studentId})}">View Courses</a>
+                <a class="btn btn-ghost" th:href="@{/students/{id}/grades(id=${studentId})}">View Grades</a>
+            </div>
+        </div>
+
+        <!-- Empty -->
+        <div class="panel" th:if="${#lists.isEmpty(assignments)}">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z"/>
+                    </svg>
+                </div>
+                <h3>No assignments found</h3>
+                <p>This student does not have any assignments available right now.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>

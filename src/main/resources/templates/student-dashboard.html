@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${student.firstName + ' ' + student.lastName + ' — Dashboard'}">Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="main.css">
+</head>
+<body>
+<div class="page">
+
+    <!-- ── Topbar ── -->
+    <header class="topbar">
+        <a class="topbar-brand" th:href="@{/}" href="#">
+            <span class="topbar-brand-dot"></span>
+            StudentHub
+        </a>
+        <nav class="topbar-nav">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#courses">Courses</a>
+            <a href="#assignments">Assignments</a>
+            <a href="#grades">Grades</a>
+        </nav>
+        <div class="topbar-actions">
+            <a class="topbar-back" th:href="@{/}">← All Students</a>
+        </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="shell" id="overview">
+
+        <!-- Hero section -->
+        <section class="dashboard-hero">
+
+            <!-- Left: Student info -->
+            <div class="dashboard-hero-main">
+        <span class="hero-eyebrow">
+          <span class="hero-eyebrow-dot">
+            <svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="white"/></svg>
+          </span>
+          Student Portal
+        </span>
+                <h1 th:text="${student.firstName + ' ' + student.lastName}">Student Name</h1>
+                <p>A single control page for profile details, course load, assignments, and grade performance.</p>
+
+                <div class="hero-meta-row">
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Faculty</span>
+                        <span class="meta-value" th:text="${student.faculty}">Computer Science</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Year</span>
+                        <span class="meta-value" th:text="${student.year}">3</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="meta-label">Email</span>
+                        <span class="meta-value" style="font-size:.85rem;word-break:break-all"
+                              th:text="${student.email}">student@uni.edu</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Profile card -->
+            <div class="profile-card">
+                <div class="profile-avatar-lg"
+                     th:text="${#strings.substring(student.firstName,0,1) + #strings.substring(student.lastName,0,1)}">
+                    SN
+                </div>
+                <div class="profile-card-name" th:text="${student.firstName + ' ' + student.lastName}">Student Name</div>
+                <div class="profile-card-email" th:text="${student.email}">student@example.com</div>
+                <div class="status-chip">Active Student</div>
+            </div>
+
+        </section>
+
+        <!-- Stat strip -->
+        <div class="stat-grid">
+            <div class="stat-card">
+                <span class="stat-label">Average Grade</span>
+                <div class="stat-value" th:text="${#numbers.formatDecimal(averageGrade, 1, 2)}">0.00</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Credits</span>
+                <div class="stat-value" th:text="${totalCredits}">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Assignments Completed</span>
+                <div class="stat-value" th:text="${completedAssignments}">0</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Current Courses</span>
+                <div class="stat-value" th:text="${#lists.size(courses)}">0</div>
+            </div>
+        </div>
+
+        <!-- Two-column layout -->
+        <div class="dashboard-body">
+
+            <!-- Main column -->
+            <div class="dash-main">
+
+                <!-- Courses table -->
+                <section class="panel" id="courses">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-eyebrow">Academic Plan</span>
+                            <div class="panel-title">Courses</div>
+                        </div>
+                        <a class="btn btn-ghost" style="font-size:.85rem;padding:8px 16px"
+                           th:href="@{/students/{id}/courses(id=${student.id})}">Open Full Page →</a>
+                    </div>
+
+                    <div class="table-wrap" th:if="${not #lists.isEmpty(courses)}">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Lecturer</th>
+                                <th>Credits</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="course, stat : ${courses}">
+                                <td class="td-num" th:text="${stat.count}">1</td>
+                                <td>
+                                    <div class="td-main" th:text="${course.name}">Course Name</div>
+                                    <div class="td-sub" th:text="${course.code}">CS101</div>
+                                </td>
+                                <td class="td-muted" th:text="${course.lecturer}">Lecturer</td>
+                                <td><span class="pill pill-green" th:text="${course.credits}">5</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" th:if="${#lists.isEmpty(courses)}">
+                        <p>No courses available for this student yet.</p>
+                    </div>
+                </section>
+
+                <!-- Grades table -->
+                <section class="panel" id="grades">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-eyebrow">Performance</span>
+                            <div class="panel-title">Grades Overview</div>
+                        </div>
+                        <a class="btn btn-ghost" style="font-size:.85rem;padding:8px 16px"
+                           th:href="@{/students/{id}/grades(id=${student.id})}">Open Full Page →</a>
+                    </div>
+
+                    <div class="table-wrap" th:if="${not #lists.isEmpty(grades)}">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Assignment</th>
+                                <th>Course</th>
+                                <th>Score</th>
+                                <th>Feedback</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="grade, stat : ${grades}">
+                                <td class="td-num" th:text="${stat.count}">1</td>
+                                <td class="td-main" th:text="${grade.assignment.title}">Assignment</td>
+                                <td class="td-muted" th:text="${grade.assignment.course.name}">Course</td>
+                                <td>
+                    <span class="score-pill"
+                          th:classappend="${grade.score >= 80 ? 'score-high' : (grade.score >= 60 ? 'score-mid' : 'score-low')}"
+                          th:text="${grade.score}">95</span>
+                                </td>
+                                <td class="td-muted" th:text="${grade.feedback}">Feedback</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="empty-state" th:if="${#lists.isEmpty(grades)}">
+                        <p>No grades recorded yet.</p>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Side column -->
+            <div class="dash-side">
+
+                <!-- Quick actions -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-eyebrow">Shortcuts</span>
+                            <div class="panel-title">Quick Actions</div>
+                        </div>
+                    </div>
+                    <div class="shortcut-list">
+                        <a class="shortcut-link" th:href="@{/students/{id}/courses(id=${student.id})}">
+                            View all courses <span class="shortcut-link-arrow">→</span>
+                        </a>
+                        <a class="shortcut-link" th:href="@{/students/{id}/assignments(id=${student.id})}">
+                            View all assignments <span class="shortcut-link-arrow">→</span>
+                        </a>
+                        <a class="shortcut-link" th:href="@{/students/{id}/grades(id=${student.id})}">
+                            View full grades <span class="shortcut-link-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Assignments panel -->
+                <div class="panel" id="assignments">
+                    <div class="panel-header">
+                        <div>
+                            <span class="panel-eyebrow">Deadlines</span>
+                            <div class="panel-title">Assignments</div>
+                        </div>
+                        <a class="btn btn-ghost" style="font-size:.82rem;padding:6px 14px"
+                           th:href="@{/students/{id}/assignments(id=${student.id})}">See all →</a>
+                    </div>
+
+                    <div class="assign-list" th:if="${not #lists.isEmpty(assignments)}">
+                        <div class="assign-item" th:each="assignment : ${assignments}">
+                            <div class="assign-title" th:text="${assignment.title}">Assignment Title</div>
+                            <div class="assign-course" th:text="${assignment.course.name}">Course Name</div>
+                            <div class="assign-footer">
+                                <span class="assign-due" th:text="${assignment.dueDate}">2026-04-11</span>
+                                <span class="assign-max"
+                                      th:text="${assignment.maxScore != null ? 'Max ' + assignment.maxScore : ''}">Max 100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="empty-state" th:if="${#lists.isEmpty(assignments)}">
+                        <p>No assignments available right now.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
